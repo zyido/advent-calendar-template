@@ -20,6 +20,7 @@
   var byDay = {};
   var today = null;
   var preview = false;
+  var dateFixed = false;
   var currentDoor = null;
 
   function parseDate(value) {
@@ -145,6 +146,25 @@
     describeSeason();
   }
 
+  function sameDay(a, b) {
+    return a.getFullYear() === b.getFullYear()
+      && a.getMonth() === b.getMonth()
+      && a.getDate() === b.getDate();
+  }
+
+  /* A tab left open overnight used to keep yesterday's calendar: the doors were
+     drawn once at load, so December 14 stayed shut until someone reloaded. */
+  function setNow(date) {
+    today = date;
+    render();
+  }
+
+  function tick() {
+    if (dateFixed || preview) return;
+    var now = new Date();
+    if (!sameDay(now, today)) setNow(now);
+  }
+
   function boot(data) {
     notes = (data && data.notes) || [];
     byDay = {};
@@ -152,12 +172,15 @@
 
     var params = new URLSearchParams(location.search);
     preview = params.get('preview') === '1';
-    today = parseDate(params.get('today')) || new Date();
+    var fixed = parseDate(params.get('today'));
+    dateFixed = Boolean(fixed);
+    today = fixed || new Date();
 
     render();
   }
 
   if (panelClose) panelClose.addEventListener('click', closePanel);
+  window.setInterval(tick, 30000);
   document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape') closePanel();
   });
@@ -177,6 +200,8 @@
     notes: function () { return notes; },
     today: function () { return today; },
     dayState: dayState,
+    setNow: setNow,
+    tick: tick,
     openDoor: openDoor,
     render: render,
     boot: boot
