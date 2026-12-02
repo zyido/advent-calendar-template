@@ -22,6 +22,33 @@
   var preview = false;
   var dateFixed = false;
   var currentDoor = null;
+  var STORE = 'advent-opened';
+  var opened = {};
+
+  /* Which notes have been read is nobody's business but this browser's, so it
+     stays in localStorage. Private mode and a full quota both throw on write;
+     the calendar is still usable when they do. */
+  function loadOpened() {
+    try {
+      var raw = window.localStorage.getItem(STORE);
+      var days = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(days)) return {};
+      return days.reduce(function (acc, day) {
+        if (day >= 1 && day <= 24) acc[day] = true;
+        return acc;
+      }, {});
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function saveOpened() {
+    try {
+      window.localStorage.setItem(STORE, JSON.stringify(Object.keys(opened).map(Number)));
+    } catch (error) {
+      /* storage unavailable: the session still works, it just will not be remembered */
+    }
+  }
 
   function parseDate(value) {
     var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
@@ -108,6 +135,8 @@
       return false;
     }
     currentDoor = button || null;
+    opened[day] = true;
+    saveOpened();
     fillPanel(note);
     if (button) button.classList.add('is-opened');
     return true;
@@ -127,6 +156,7 @@
       button.setAttribute('data-day', String(note.day));
       button.setAttribute('data-state', state);
       button.setAttribute('aria-label', 'Door ' + note.day + (state === 'open' ? '' : ', opens on December ' + note.day));
+      if (opened[note.day]) button.classList.add('is-opened');
 
       var num = document.createElement('span');
       num.className = 'door__num';
@@ -167,6 +197,7 @@
 
   function boot(data) {
     notes = (data && data.notes) || [];
+    opened = loadOpened();
     byDay = {};
     notes.forEach(function (note) { byDay[note.day] = note; });
 
@@ -201,6 +232,7 @@
     today: function () { return today; },
     dayState: dayState,
     setNow: setNow,
+    opened: function () { return opened; },
     tick: tick,
     openDoor: openDoor,
     render: render,

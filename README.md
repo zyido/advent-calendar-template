@@ -55,6 +55,14 @@ python3 -m http.server 8000
 Opening `index.html` straight from disk will not work: the page fetches
 `notes.json`, and browsers block that for `file://` URLs.
 
+## What the browser remembers
+
+A door you have opened gets a small brass dot, and that list lives in
+`localStorage` under the key `advent-opened`. It never leaves the browser;
+clearing site data is the only way to forget it. Private mode and a full quota
+both fail on write, and the calendar keeps working in that case — it just will
+not remember.
+
 ## Checking the file
 
 ```bash

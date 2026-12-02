@@ -103,6 +103,17 @@ code{font-family:ui-monospace, SFMono-Regular, Menlo, monospace;font-size:.88em;
 }
 .door[data-state="locked"] .door__num{color:#7A6F5A;opacity:.7}
 .door.is-opened{background:linear-gradient(180deg, #F7EEDC, #E9D9B8);border-color:var(--brass)}
+.door.is-opened::after{
+  content:"";
+  position:absolute;
+  bottom:10px;
+  left:50%;
+  width:5px;height:5px;
+  margin-left:-2.5px;
+  border-radius:50%;
+  background:var(--brass);
+  box-shadow:0 0 8px rgb(201 162 39 / .85);
+}
 .door.is-opened .door__num{color:var(--ink)}
 .door.is-rattled{animation:door-rattle .28s ease}
 @keyframes door-rattle{
