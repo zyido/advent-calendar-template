@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advent calendar template — 24 doors</title>
+<meta name="description" content="A static 24-door Advent calendar template: one note per day, doors that open on their December date, no backend and no dependencies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap site-head__in">
+    <p class="brand">Doors of Advent</p>
+    <p class="brand__note">static template</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>Twenty-four doors, one note behind each</h1>
+    <p class="lede">Everything on this page comes from <code>notes.json</code>. Doors unlock on their December date; until then they stay shut.</p>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <ol class="board" id="board" aria-label="Twenty-four doors"></ol>
+
+  <section class="panel" id="panel" role="dialog" aria-modal="false" aria-labelledby="panel-title" hidden>
+    <button class="panel__close" id="panel-close" type="button" aria-label="Close">&times;</button>
+    <p class="panel__sticker" id="panel-sticker" aria-hidden="true"></p>
+    <p class="panel__kicker" id="panel-title">Door 1</p>
+    <p class="panel__text" id="panel-text"></p>
+    <p class="panel__from" id="panel-from"></p>
+  </section>
+
+  <p class="hint">
+    Demo the season with <code>?today=2026-12-14</code>, or open every door with
+    <code>?preview=1</code>. Both are for checking the layout before December.
+  </p>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Sample notes in <code>notes.json</code> are original to this template. This is an independent template; it is not the hosted product at doorsofadvent.com.</p>
+  </div>
+</footer>
+
+<script src="calendar.js" defer></script>
+</body>
+</html>

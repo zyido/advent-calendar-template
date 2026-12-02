@@ -1,0 +1,157 @@
+/* 24-door Advent calendar — layout only.
+   Deep green night, cream doors, brass numbers: a door in a wall, not a card grid. */
+
+:root{
+  --night:#0C2A22;
+  --night-2:#10362C;
+  --cream:#F4E9D4;
+  --cream-2:#EFE1C4;
+  --brass:#C9A227;
+  --brass-2:#E3C567;
+  --ink:#1B2B25;
+  --muted:#A9BDB1;
+  --line:rgb(201 162 39 / .38);
+  --shadow:0 20px 40px -30px rgb(0 0 0 / .8);
+  --font-display:"Fraunces", Georgia, "Times New Roman", serif;
+  --font-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background-color:var(--night);
+  background-image:
+    radial-gradient(900px 500px at 50% -10%, rgb(201 162 39 / .13), transparent 62%),
+    radial-gradient(600px 400px at 50% 110%, rgb(16 54 44 / .9), transparent 70%);
+  color:var(--cream);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.65;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+h1{font-family:var(--font-display);font-weight:600;line-height:1.06;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+p{margin:0 0 14px;max-width:64ch;text-wrap:pretty}
+code{font-family:ui-monospace, SFMono-Regular, Menlo, monospace;font-size:.88em;background:rgb(201 162 39 / .14);padding:2px 6px;border-radius:4px;color:var(--brass-2)}
+:focus-visible{outline:2px solid var(--brass-2);outline-offset:3px}
+::selection{background:var(--brass);color:var(--night)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.wrap{max-width:1040px;margin-inline:auto;padding-inline:24px}
+
+.site-head{border-bottom:1px solid rgb(201 162 39 / .22);padding:18px 0}
+.site-head__in{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.brand{margin:0;font-family:var(--font-display);font-size:20px;letter-spacing:.02em;color:var(--cream)}
+.brand__note{margin:0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+.intro{padding:44px 0 22px;text-align:center}
+.intro h1{font-size:clamp(30px,4.6vw,46px);max-width:22ch;margin-inline:auto;color:var(--cream)}
+.lede{color:var(--muted);margin-inline:auto;font-size:17px}
+.status{margin:16px auto 0;font-size:14px;color:var(--brass-2);min-height:22px;font-variant-numeric:tabular-nums}
+
+/* ---------- the board ---------- */
+.board{
+  list-style:none;
+  margin:8px 0 34px;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(6, minmax(0, 1fr));
+  gap:12px;
+}
+.board li{display:flex}
+.door{
+  position:relative;
+  flex:1;
+  aspect-ratio:4 / 5;
+  padding:0;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / .35), transparent 40%),
+    linear-gradient(180deg, var(--cream), var(--cream-2));
+  box-shadow:inset 0 0 0 1px rgb(43 27 24 / .06), var(--shadow);
+  color:var(--ink);
+  cursor:pointer;
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.door__num{
+  font-family:var(--font-display);
+  font-size:clamp(20px, 2.6vw, 30px);
+  font-weight:600;
+  color:#8A6A12;
+  line-height:1;
+  letter-spacing:.02em;
+}
+.door__face{
+  position:absolute;
+  inset:6px;
+  border:1px solid rgb(138 106 18 / .35);
+  border-radius:5px;
+  pointer-events:none;
+}
+.door[data-state="open"]:hover{transform:translateY(-3px);border-color:var(--brass);box-shadow:inset 0 0 0 1px rgb(201 162 39 / .35), 0 24px 40px -26px rgb(0 0 0 / .9)}
+.door[data-state="locked"]{
+  cursor:not-allowed;
+  background:
+    repeating-linear-gradient(135deg, rgb(27 43 37 / .07) 0 6px, transparent 6px 12px),
+    linear-gradient(180deg, #D9CDB6, #CDBFA4);
+  color:#6B6252;
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .25);
+}
+.door[data-state="locked"] .door__num{color:#7A6F5A;opacity:.7}
+.door.is-opened{background:linear-gradient(180deg, #F7EEDC, #E9D9B8);border-color:var(--brass)}
+.door.is-opened .door__num{color:var(--ink)}
+.door.is-rattled{animation:door-rattle .28s ease}
+@keyframes door-rattle{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-3px) rotate(-.4deg)}
+  75%{transform:translateX(3px) rotate(.4deg)}
+}
+
+/* ---------- the note ---------- */
+.panel{
+  position:relative;
+  max-width:520px;
+  margin:0 auto 34px;
+  padding:30px 30px 24px;
+  background:linear-gradient(180deg, var(--cream), var(--cream-2));
+  color:var(--ink);
+  border:1px solid var(--brass);
+  border-radius:12px;
+  box-shadow:inset 0 0 0 6px var(--cream), inset 0 0 0 7px rgb(201 162 39 / .35), var(--shadow);
+  animation:panel-in .22s ease both;
+}
+@keyframes panel-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel__close{
+  position:absolute;top:10px;right:10px;
+  width:34px;height:34px;
+  border:1px solid rgb(27 43 37 / .18);
+  border-radius:50%;
+  background:transparent;color:var(--ink);
+  font-size:20px;line-height:1;cursor:pointer;
+}
+.panel__close:hover{border-color:var(--brass);color:#8A6A12}
+.panel__sticker{font-size:30px;margin:0 0 6px}
+.panel__kicker{margin:0 0 8px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8A6A12;font-weight:600}
+.panel__text{font-family:var(--font-display);font-size:22px;line-height:1.5;margin:0 0 12px;color:var(--ink);max-width:none}
+.panel__from{margin:0;font-size:13px;color:#5F6B60}
+
+.hint{margin:0 auto 40px;font-size:13px;color:var(--muted);text-align:center;max-width:62ch}
+
+.site-foot{border-top:1px solid rgb(201 162 39 / .22);padding:20px 0 44px}
+.site-foot p{margin:0 auto;font-size:12.5px;line-height:1.7;color:var(--muted);text-align:center;max-width:74ch}
+
+@media (max-width:860px){
+  .board{grid-template-columns:repeat(4, minmax(0, 1fr));gap:10px}
+}
+@media (max-width:520px){
+  .wrap{padding-inline:16px}
+  .intro{padding:30px 0 16px}
+  .board{grid-template-columns:repeat(3, minmax(0, 1fr));gap:8px}
+  .door__num{font-size:20px}
+  .panel{padding:24px 20px 20px}
+  .panel__text{font-size:19px}
+}

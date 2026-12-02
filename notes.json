@@ -1,0 +1,33 @@
+{
+  "calendar": {
+    "name": "A sample calendar",
+    "style": "gingerbread",
+    "note": "Swap these for your own: one note per day, December 1 to 24."
+  },
+  "notes": [
+    { "day": 1, "sticker": "❄️", "from": "A friend", "text": "The first time we met, you were already laughing at something I hadn't said yet." },
+    { "day": 2, "sticker": "🎁", "from": "A friend", "text": "You still owe me the end of that story from the train." },
+    { "day": 3, "sticker": "🍪", "from": "Anonymous", "text": "I keep the ticket stub from that night in my wallet." },
+    { "day": 4, "sticker": "🕯️", "from": "A friend", "text": "You make ordinary Tuesdays feel like something worth showing up for." },
+    { "day": 5, "sticker": "⭐", "from": "A friend", "text": "Thank you for picking up at 1 a.m. without asking why." },
+    { "day": 6, "sticker": "📷", "from": "A friend", "text": "The photo of us on the kitchen floor is still my favourite." },
+    { "day": 7, "sticker": "☕", "from": "A friend", "text": "You taught me how to make the terrible coffee you love." },
+    { "day": 8, "sticker": "🌧️", "from": "A friend", "text": "Every time it rains I think of the walk we took anyway." },
+    { "day": 9, "sticker": "🔔", "from": "A friend", "text": "You were the first person I told, and you didn't flinch." },
+    { "day": 10, "sticker": "🎧", "from": "A friend", "text": "I still have the playlist you made for the drive home." },
+    { "day": 11, "sticker": "🫖", "from": "Anonymous", "text": "You always know when I'm pretending to be fine." },
+    { "day": 12, "sticker": "🪟", "from": "A friend", "text": "The seat by the window is yours, as always." },
+    { "day": 13, "sticker": "🚌", "from": "A friend", "text": "Remember the bus door? I do." },
+    { "day": 14, "sticker": "🍲", "from": "A friend", "text": "You once drove two hours to bring me soup. Two hours." },
+    { "day": 15, "sticker": "🎄", "from": "A friend", "text": "Your laugh is the sound of this whole friendship." },
+    { "day": 16, "sticker": "📝", "from": "A friend", "text": "Thanks for reading the drafts nobody else was allowed to see." },
+    { "day": 17, "sticker": "🎂", "from": "A friend", "text": "I'm still not over the cake you made that collapsed." },
+    { "day": 18, "sticker": "🦌", "from": "A friend", "text": "You make me braver than I actually am." },
+    { "day": 19, "sticker": "🌊", "from": "A friend", "text": "One day we'll go back to that beach and stay longer." },
+    { "day": 20, "sticker": "😄", "from": "A friend", "text": "You never once made me explain the joke." },
+    { "day": 21, "sticker": "🏠", "from": "A friend", "text": "The best part of that year was you showing up." },
+    { "day": 22, "sticker": "🍰", "from": "A friend", "text": "I saved you the last piece. I always will." },
+    { "day": 23, "sticker": "📮", "from": "Anonymous", "text": "Whatever happens next year, you're on my list." },
+    { "day": 24, "sticker": "✨", "from": "A friend", "text": "Merry Christmas. Open the rest whenever you need them." }
+  ]
+}
